@@ -8,4 +8,6 @@ import java.util.List;
 public interface RentalRepository extends JpaRepository<Rental, Long> {
 
     List<Rental> findByCustomer_FullName(String fullName);
+    List<Rental> findByFilm_TitleOrderByRentedOnDescIdDesc(String title);
+
 }
