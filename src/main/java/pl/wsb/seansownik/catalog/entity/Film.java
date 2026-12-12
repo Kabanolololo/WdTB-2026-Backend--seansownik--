@@ -83,4 +83,16 @@ public class Film {
         return availableCopies;
     }
 
+    public boolean hasAvailableCopy() {
+        return availableCopies > 0;
+    }
+
+    public void takeCopy() {
+        if (availableCopies <= 0) {
+            throw new IllegalStateException("Brak dostępnych kopii filmu.");
+        }
+
+        availableCopies--;
+    }
 }
+

@@ -1,22 +1,40 @@
+
 package pl.wsb.seansownik.rental.web;
 
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import pl.wsb.seansownik.rental.application.RentalService;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
-/**
- * Kontroler REST wypożyczeń (warstwa web): przyjmuje żądanie HTTP, woła serwis i oddaje DTO.
- * Nie podejmuje decyzji i nie dotyka repozytorium.
- *
- * <p>Szkielet LAB 05: każda osoba dopisuje tu swoje endpointy pod wspólnym prefiksem {@code /api/rentals}.
- */
+import pl.wsb.seansownik.rental.application.RentalService;
+import pl.wsb.seansownik.rental.dto.NewRentalRequestDTO;
+import pl.wsb.seansownik.rental.dto.RentalResponseDTO;
+
+import java.net.URI;
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/rentals")
 public class RentalController {
 
-    private final RentalService service;
+    private final RentalService rentalService;
 
-    public RentalController(RentalService service) {
-        this.service = service;
+    public RentalController(RentalService rentalService) {
+        this.rentalService = rentalService;
+    }
+
+    @GetMapping
+    public List<RentalResponseDTO> getAll() {
+        return rentalService.all();
+    }
+
+    @PostMapping
+    public ResponseEntity<RentalResponseDTO> create(
+            @Valid @RequestBody NewRentalRequestDTO request
+    ) {
+        RentalResponseDTO rental = rentalService.create(request);
+
+        return ResponseEntity
+                .created(URI.create("/api/rentals/" + rental.getId()))
+                .body(rental);
     }
 }
