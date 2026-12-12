@@ -1,0 +1,38 @@
+
+### GET - wszystkie wypożyczenia
+GET http://localhost:8080/api/rentals
+
+###
+
+### POST - utworzenie wypożyczenia
+POST http://localhost:8080/api/rentals
+Content-Type: application/json
+
+{
+  "customerId": 1,
+  "filmId": 2,
+  "dueOn": "2026-12-20"
+}
+
+###
+
+### POST - brak filmId
+POST http://localhost:8080/api/rentals
+Content-Type: application/json
+
+{
+  "customerId": 1,
+  "dueOn": "2026-12-20"
+}
+
+###
+
+### POST - termin zwrotu z przeszłości
+POST http://localhost:8080/api/rentals
+Content-Type: application/json
+
+{
+  "customerId": 1,
+  "filmId": 2,
+  "dueOn": "2025-01-01"
+}
