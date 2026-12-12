@@ -1,7 +1,22 @@
-package pl.wsb.seansownik.catalog.repository;
+package pl.wsb.seansownik.rental.web;
 
-import org.springframework.data.jpa.repository.JpaRepository;
-import pl.wsb.seansownik.catalog.entity.Film;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import pl.wsb.seansownik.rental.application.RentalService;
 
-public interface FilmRepository extends JpaRepository<Film, Long> {
+/**
+ * Kontroler REST wypożyczeń (warstwa web): przyjmuje żądanie HTTP, woła serwis i oddaje DTO.
+ * Nie podejmuje decyzji i nie dotyka repozytorium.
+ *
+ * <p>Szkielet LAB 05: każda osoba dopisuje tu swoje endpointy pod wspólnym prefiksem {@code /api/rentals}.
+ */
+@RestController
+@RequestMapping("/api/rentals")
+public class RentalController {
+
+    private final RentalService service;
+
+    public RentalController(RentalService service) {
+        this.service = service;
+    }
 }
