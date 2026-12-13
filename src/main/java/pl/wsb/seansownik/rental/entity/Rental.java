@@ -99,4 +99,8 @@ public class Rental {
         return status;
     }
 
+    public void changeStatus(RentalStatus status) {
+        this.status = status;
+    }
+
 }

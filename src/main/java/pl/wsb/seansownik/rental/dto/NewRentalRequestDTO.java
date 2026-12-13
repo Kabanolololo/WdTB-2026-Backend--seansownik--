@@ -1,4 +1,3 @@
-
 package pl.wsb.seansownik.rental.dto;
 
 import jakarta.validation.constraints.Future;
